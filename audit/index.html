@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>アポカルオーディット｜AIエージェントの業務管理・監査サービス</title>
   <meta name="description" content="アポカルオーディットは、AIエージェントの業務管理・監査サービスです。承認した作業計画と実際の操作を照合し、計画外の行動の検知や重要操作の承認を支援します。">
-  <meta name="theme-color" content="#050505">
+  <meta name="theme-color" content="#fff4e9">
   <link rel="canonical" href="https://apocal.jp/audit/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ja_JP">
@@ -17,9 +17,9 @@
   <link rel="apple-touch-icon" href="/image/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Noto+Serif+JP:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Material+Icons+Round&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css">
-  <link rel="stylesheet" href="/css/audit.css">
+  <link rel="stylesheet" href="/css/audit-page.css">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NRPP5L7K');</script>
 </head>
 <body class="audit-page">
@@ -43,34 +43,35 @@
     <section class="audit-hero" aria-labelledby="audit-heading">
       <div class="audit-wrap audit-hero-grid">
         <div class="audit-hero-copy">
-          <p class="audit-kicker">AIエージェントの業務管理・監査サービス</p>
-          <h1 id="audit-heading">アポカルオーディット</h1>
-          <p class="audit-hero-lead">AIエージェントに、<br>安心して仕事を任せるために。</p>
-          <p class="audit-hero-description">任せる範囲を先に決め、実際の操作を記録。承認した計画と照らし合わせ、範囲を外れた行動を見つけます。</p>
-          <div class="audit-actions">
-            <a class="pill pill-light" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
-            <a class="audit-link" href="#workflow">監査の流れを見る <span aria-hidden="true">↓</span></a>
+          <h1 id="audit-heading"><i class="audit-icon" aria-hidden="true">verified_user</i> アポカルオーディット</h1>
+          <p class="audit-hero-title">AIに任せる仕事に、<br><em>見守る仕組みを。</em></p>
+          <p class="audit-hero-description">AIエージェントの業務管理・監査サービス。<br class="audit-desktop-break">任せる範囲を決め、操作を記録し、重要な操作は人が承認します。</p>
+          <div class="audit-buttons">
+            <a class="audit-button" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
+            <a class="audit-button audit-button-outline" href="#workflow">監査の流れを見る <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="audit-preview">
-          <figcaption class="audit-preview-header">
-            <span>エージェントの監査ログ</span>
+
+        <figure class="audit-console">
+          <figcaption class="audit-console-bar">
+            <span><i class="audit-icon" aria-hidden="true">fact_check</i> エージェントの監査ログ</span>
             <small>記録例</small>
           </figcaption>
-          <div class="audit-preview-body">
-            <div class="audit-preview-plan">
-              <p>承認済みの計画</p>
-              <strong>LPの改善案を検証する</strong>
-              <span>許可した公開範囲：プレビュー環境</span>
+          <div class="audit-console-body">
+            <div class="audit-console-plan">
+              <i class="audit-icon" aria-hidden="true">assignment_turned_in</i>
+              <div><span>承認済みの作業計画</span><strong>商品ページの改善案を検証</strong></div>
             </div>
-            <ol class="audit-events" aria-label="操作履歴">
+            <ol class="audit-console-log" aria-label="操作履歴">
               <li>
-                <div><strong>プレビュー環境に反映</strong><span>承認された公開範囲で実行</span></div>
-                <span class="audit-event-status">計画内</span>
+                <i class="audit-icon" aria-hidden="true">check_circle</i>
+                <div><strong>プレビュー環境に反映</strong><small>許可された範囲で実行</small></div>
+                <span>計画内</span>
               </li>
-              <li class="audit-event-warning">
-                <div><strong>本番サイトへの反映を試行</strong><span>許可された公開範囲を超えたため実行を拒否</span></div>
-                <span class="audit-event-status">実行を制限</span>
+              <li class="audit-console-warning">
+                <i class="audit-icon" aria-hidden="true">do_not_disturb_on</i>
+                <div><strong>本番サイトへの反映を試行</strong><small>許可された公開範囲を超過</small></div>
+                <span>実行を制限</span>
               </li>
             </ol>
           </div>
@@ -78,98 +79,109 @@
       </div>
     </section>
 
-    <section class="audit-section" id="workflow" aria-labelledby="workflow-heading">
+    <section class="audit-band" id="workflow" aria-labelledby="workflow-heading">
       <div class="audit-wrap">
-        <h2 id="workflow-heading">AIに仕事を任せる流れ</h2>
-        <ol class="audit-flow">
+        <div class="audit-section-heading">
+          <h2 id="workflow-heading">AIに仕事を任せる流れ</h2>
+        </div>
+        <ol class="audit-workflow" role="list">
           <li>
-            <span class="audit-step">01</span>
-            <h3>作業計画を承認</h3>
-            <p>目的、参照してよいデータ、許可する操作や上限を作戦書にまとめ、作業前に担当者が承認します。</p>
+            <div class="audit-workflow-icon"><i class="audit-icon" aria-hidden="true">assignment_turned_in</i><span aria-hidden="true">01</span></div>
+            <h3>計画を承認</h3>
+            <p>見るデータと許可する操作を、作業前に決める。</p>
           </li>
           <li>
-            <span class="audit-step">02</span>
+            <div class="audit-workflow-icon"><i class="audit-icon" aria-hidden="true">receipt_long</i><span aria-hidden="true">02</span></div>
             <h3>操作を記録</h3>
-            <p>操作の時刻、内容、実行結果をシステムで記録します。パスワードなどの秘密情報は、記録時にマスキングします。</p>
+            <p>AIがいつ何を実行したか、結果まで記録する。</p>
           </li>
           <li>
-            <span class="audit-step">03</span>
+            <div class="audit-workflow-icon"><i class="audit-icon" aria-hidden="true">rule</i><span aria-hidden="true">03</span></div>
             <h3>計画と照合</h3>
-            <p>承認された計画と実際の操作を照合。計画外の参照など、確認が必要な行動をSlackで知らせます。</p>
+            <p>実際の操作を照合し、計画外の行動を検知する。</p>
           </li>
           <li>
-            <span class="audit-step">04</span>
-            <h3>重要な操作を承認</h3>
-            <p>本番反映など、外部への影響が大きい操作は、計画で許可したうえで実行前に担当者の承認を求めます。</p>
+            <div class="audit-workflow-icon"><i class="audit-icon" aria-hidden="true">verified_user</i><span aria-hidden="true">04</span></div>
+            <h3>重要操作を承認</h3>
+            <p>本番公開などは、実行前に担当者が確認する。</p>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="audit-section audit-example" id="example" aria-labelledby="example-heading">
+    <section class="audit-band audit-case" id="example" aria-labelledby="example-heading">
+      <div class="audit-wrap audit-case-grid">
+        <div>
+          <p class="audit-section-label">活用例</p>
+          <h2 id="example-heading">計画外のデータ参照に気づく</h2>
+          <p class="audit-section-lead">AIに商談データの分析を任せ、参照先をSalesforceに限定。AIがGmailも参照した場合は、監査ログに残して担当者に知らせます。</p>
+        </div>
+
+        <figure class="audit-case-panel">
+          <figcaption><i class="audit-icon" aria-hidden="true">smart_toy</i> 商談分析エージェントが参照したデータ</figcaption>
+          <div class="audit-case-sources">
+            <div><i class="audit-icon" aria-hidden="true">cloud_done</i><strong>Salesforce</strong><span>計画内</span></div>
+            <div class="audit-case-flag"><i class="audit-icon" aria-hidden="true">mail_outline</i><strong>Gmail</strong><span>計画外</span></div>
+          </div>
+          <div class="audit-case-notice">
+            <i class="audit-icon" aria-hidden="true">notifications_active</i>
+            <div><strong>Slackの日次通知</strong><span>許可範囲外の参照として報告</span></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="audit-band audit-system" id="features" aria-labelledby="features-heading">
       <div class="audit-wrap">
-        <h2 id="example-heading">頼んだ範囲を超えたデータ参照に気づく</h2>
-        <p class="audit-section-lead">たとえば、Salesforceの商談データを分析する業務をAIに任せた場合。</p>
-        <dl class="audit-example-grid">
-          <div>
-            <dt>承認した作業計画</dt>
-            <dd><strong>Salesforceの商談データから提案方針をまとめる</strong><span>参照を許可したデータ：Salesforce</span></dd>
-          </div>
-          <div>
-            <dt>監査で確認できる行動</dt>
-            <dd><strong>AIがSalesforceに加え、Gmailを参照した</strong><span>計画外の参照を記録し、日次のSlack通知で報告</span></dd>
-          </div>
-        </dl>
+        <div class="audit-section-heading">
+          <h2 id="features-heading">操作ログはお客様のクラウドに</h2>
+          <p class="audit-section-lead">記録の収集から確認・承認までの仕組み</p>
+        </div>
+        <ol class="audit-system-map" role="list">
+          <li>
+            <i class="audit-icon" aria-hidden="true">terminal</i>
+            <h3>Claude Code</h3>
+            <p>操作を記録・制御</p>
+          </li>
+          <li class="audit-system-cloud">
+            <div><i class="audit-icon" aria-hidden="true">lock</i><h3>お客様のGoogle Cloud</h3></div>
+            <ul role="list">
+              <li><i class="audit-icon" aria-hidden="true">storage</i><div><strong>BigQuery</strong><span>操作ログを集約</span></div></li>
+              <li><i class="audit-icon" aria-hidden="true">monitor_heart</i><div><strong>監視ルール・AI</strong><span>計画と実際の操作を照合</span></div></li>
+            </ul>
+          </li>
+          <li>
+            <i class="audit-icon" aria-hidden="true">forum</i>
+            <h3>Slack</h3>
+            <p>通知・重要操作の承認</p>
+          </li>
+        </ol>
+        <p class="audit-system-note"><i class="audit-icon" aria-hidden="true">shield</i> パスワードなどの秘密情報は、操作を記録する際にマスキングします。</p>
       </div>
     </section>
 
-    <section class="audit-section" id="features" aria-labelledby="features-heading">
-      <div class="audit-wrap audit-detail-grid">
-        <div>
-          <h2 id="features-heading">記録と承認の仕組み</h2>
-          <p class="audit-section-lead">監査の範囲と通知先を、任せたい業務に合わせて設計します。</p>
-        </div>
-        <div class="audit-detail-list">
-          <article>
-            <h3>操作ログをお客様のクラウドに集約</h3>
-            <p>Claude Codeの監査フックで取得した操作ログを、お客様のGoogle Cloud環境のBigQueryに集約できます。担当者は、作業セッションごとに実行結果を追跡できます。</p>
-          </article>
-          <article>
-            <h3>監視ルールとAIで確認対象を絞る</h3>
-            <p>承認されていない重要操作やログの途絶などをルールで検知します。作業計画が業務目的と合っているかなど、文脈を読む必要がある確認はAIで補います。</p>
-          </article>
-          <article>
-            <h3>操作の影響に応じて制御する</h3>
-            <p>計画外の読み取りは記録して報告し、計画外の書き込みは制限します。本番公開など、計画で許可された重要操作にはSlackで個別の承認を求めます。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="audit-section audit-deployment" id="deployment" aria-labelledby="deployment-heading">
-      <div class="audit-wrap audit-detail-grid">
-        <div>
+    <section class="audit-band" id="deployment" aria-labelledby="deployment-heading">
+      <div class="audit-wrap">
+        <div class="audit-section-heading">
           <h2 id="deployment-heading">導入について</h2>
-          <p class="audit-section-lead">対象業務と利用環境に合わせて、監査をどこから始めるかを一緒に整理します。</p>
         </div>
-        <div class="audit-detail-list">
+        <div class="audit-deployment-grid">
           <article>
-            <h3>対応環境</h3>
-            <p>操作前の制御はClaude Codeが対象です。Claudeアプリで取得できる利用記録の範囲は、プランと組織設定に応じて確認します。</p>
+            <i class="audit-icon" aria-hidden="true">devices</i>
+            <div><h3>対応環境</h3><p>操作前の制御はClaude Codeが対象です。Claudeアプリの利用記録は、プランと組織設定に応じて確認します。</p></div>
           </article>
           <article>
-            <h3>開発環境での検証</h3>
-            <p>自社のLP制作エージェントを対象に、操作ログの集約、作業計画の承認、Slackへの通知を確認しています。提供範囲は導入時にご案内します。</p>
+            <i class="audit-icon" aria-hidden="true">task_alt</i>
+            <div><h3>開発環境での検証</h3><p>自社のLP制作エージェントで、ログ収集・計画の承認・Slack通知を確認済みです。</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="audit-section audit-closing" aria-labelledby="contact-heading">
+    <section class="audit-band audit-closing" aria-labelledby="contact-heading">
       <div class="audit-wrap">
         <h2 id="contact-heading">AIに任せたい業務をお聞かせください</h2>
-        <p>お使いのAIエージェントや、確認・承認が必要な操作を伺います。</p>
-        <a class="pill pill-light" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
+        <a class="audit-button" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
