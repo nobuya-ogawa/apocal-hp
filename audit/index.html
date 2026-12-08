@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>アポカルオーディット｜AIエージェントの業務管理・監査サービス</title>
-  <meta name="description" content="アポカルオーディットは、AIエージェントの業務管理・監査サービスです。承認した作業計画と実際の操作を照合し、計画外の行動の検知や重要操作の承認を支援します。">
+  <meta name="description" content="AIエージェントの業務管理・監査サービス。監査が必要な背景、作業計画と操作ログを照合する仕組み、対象業務の整理から試験運用・本番運用までの導入手順をご紹介します。">
   <meta name="theme-color" content="#fff4e9">
   <link rel="canonical" href="https://apocal.jp/audit/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800;900&family=Material+Icons+Round&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/home.css">
-  <link rel="stylesheet" href="/css/audit-page.css?v=visual-20261209">
+  <link rel="stylesheet" href="/css/audit-page.css?v=project-20261209">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NRPP5L7K');</script>
 </head>
 <body class="audit-page">
@@ -29,9 +29,9 @@
     <div class="header-inner">
       <a class="wordmark" href="/" aria-label="アポカル ホーム"><img src="/image/apocal_logo_3.png" width="139" height="28" alt="APOCAL"></a>
       <nav class="home-nav" id="homeNav" aria-label="メインナビゲーション">
-        <a href="#workflow">監査の流れ</a>
-        <a href="#example">活用例</a>
-        <a href="#deployment">導入情報</a>
+        <a href="#why">なぜAI監査か</a>
+        <a href="#workflow">監査の仕組み</a>
+        <a href="#deployment">導入プロジェクト</a>
         <a class="nav-contact" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="homeNav"><span></span><span></span></button>
@@ -51,15 +51,67 @@
       </div>
     </section>
 
-    <section class="audit-band" id="workflow" aria-labelledby="workflow-heading">
+    <section class="audit-band audit-why" id="why" aria-labelledby="why-heading">
       <div class="audit-wrap">
-        <h2 id="workflow-heading">監査の流れ</h2>
+        <div class="audit-section-head">
+          <h2 id="why-heading">なぜ今、AI監査が必要なのか</h2>
+          <p>AIエージェントは、メール送信や顧客情報の更新、サイト公開まで実行できます。任せる業務が広がるほど、操作の範囲と結果を把握する仕組みが必要です。</p>
+        </div>
+        <div class="audit-risk-grid">
+          <article>
+            <i class="audit-icon" aria-hidden="true">hub</i>
+            <h3>想定外のデータにアクセスする</h3>
+            <p>複数のツールがつながると、商談分析を頼んだAIが、依頼に含まれないメールまで参照することがあります。</p>
+          </article>
+          <article>
+            <i class="audit-icon" aria-hidden="true">publish</i>
+            <h3>操作がそのまま社外に届く</h3>
+            <p>一度送信したメールや公開したページは、取り消せないことがあります。影響の大きい操作には実行前の確認が必要です。</p>
+          </article>
+          <article>
+            <i class="audit-icon" aria-hidden="true">manage_search</i>
+            <h3>後から経緯を説明しづらい</h3>
+            <p>AIの操作を逐一見守るのは難しく、問題が起きたときには、承認した範囲と実際の操作をたどれる記録が必要です。</p>
+          </article>
+        </div>
+        <p class="audit-source-link"><a href="https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems">参考｜NISTのAIエージェント管理に関する設計原則 <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+
+    <section class="audit-band audit-method" id="workflow" aria-labelledby="workflow-heading">
+      <div class="audit-wrap">
+        <div class="audit-section-head">
+          <h2 id="workflow-heading">どう監査するのか</h2>
+          <p>業務ごとに承認した作業計画を基準に、実行した操作を記録・照合します。</p>
+        </div>
         <ol class="audit-workflow" role="list">
-          <li><i class="audit-icon" aria-hidden="true">assignment_turned_in</i><strong>計画を承認</strong></li>
-          <li><i class="audit-icon" aria-hidden="true">receipt_long</i><strong>操作を記録</strong></li>
-          <li><i class="audit-icon" aria-hidden="true">rule</i><strong>計画と照合</strong></li>
-          <li><i class="audit-icon" aria-hidden="true">verified_user</i><strong>重要操作を承認</strong></li>
+          <li>
+            <i class="audit-icon" aria-hidden="true">assignment_turned_in</i>
+            <h3>計画を承認</h3>
+            <p>業務の目的、参照先、許可する操作、上限を決めます。</p>
+          </li>
+          <li>
+            <i class="audit-icon" aria-hidden="true">receipt_long</i>
+            <h3>操作を記録</h3>
+            <p>Claude Codeの監査フックで、操作と実行結果を取得します。</p>
+          </li>
+          <li>
+            <i class="audit-icon" aria-hidden="true">rule</i>
+            <h3>計画と照合</h3>
+            <p>計画外の参照は記録して報告し、計画外の書き込みは制限します。</p>
+          </li>
+          <li>
+            <i class="audit-icon" aria-hidden="true">verified_user</i>
+            <h3>重要操作を承認</h3>
+            <p>計画内でも、本番公開など所定の操作はSlackで担当者の承認を待ちます。</p>
+          </li>
         </ol>
+        <div class="audit-disclosures">
+          <details id="features">
+            <summary>監査ログの保管先と検知方法</summary>
+            <p>ログはお客様のGoogle Cloud環境のBigQueryに集約し、記録時にパスワードなどの秘密情報をマスキングします。監視ルールが計画外の操作やログの途絶を検知し、作業計画が業務目的に合っているかなど、文脈が必要な確認はAIで補います。</p>
+          </details>
+        </div>
       </div>
     </section>
 
@@ -68,6 +120,7 @@
         <div>
           <p class="audit-example-label">商談分析の例</p>
           <h2 id="example-heading">計画外の参照を検知</h2>
+          <p class="audit-example-lead">Salesforceの商談データだけを使う計画で、AIがGmailも参照した場合。</p>
         </div>
         <figure class="audit-example-map">
           <figcaption><i class="audit-icon" aria-hidden="true">smart_toy</i> AIが参照したデータ</figcaption>
@@ -75,22 +128,55 @@
             <div><i class="audit-icon" aria-hidden="true">cloud_done</i><strong>Salesforce</strong><span>許可済み</span></div>
             <div class="audit-source-flag"><i class="audit-icon" aria-hidden="true">mail_outline</i><strong>Gmail</strong><span>計画外</span></div>
           </div>
-          <p class="audit-example-result"><i class="audit-icon" aria-hidden="true">notifications_active</i> Gmailの参照を記録し、Slackで報告</p>
+          <p class="audit-example-result"><i class="audit-icon" aria-hidden="true">notifications_active</i> 計画外として記録し、Slackの日次通知で報告</p>
         </figure>
       </div>
     </section>
 
     <section class="audit-band audit-deployment" id="deployment" aria-labelledby="deployment-heading">
       <div class="audit-wrap">
-        <h2 id="deployment-heading">導入情報</h2>
+        <div class="audit-section-head">
+          <h2 id="deployment-heading">導入プロジェクトの進め方</h2>
+          <p>対象業務を絞って試験運用し、ログと承認が機能することを確認してから、利用範囲を広げます。</p>
+        </div>
+        <ol class="audit-project" role="list">
+          <li>
+            <span class="audit-project-number" aria-hidden="true">01</span>
+            <div>
+              <h3>対象業務とリスクを整理</h3>
+              <p>AIに任せる業務、接続先、読み書きするデータを洗い出し、先行導入する業務を選びます。</p>
+              <span class="audit-project-result">対象業務・接続先の一覧</span>
+            </div>
+          </li>
+          <li>
+            <span class="audit-project-number" aria-hidden="true">02</span>
+            <div>
+              <h3>監査ルールと承認経路を設計</h3>
+              <p>許可する操作、上限、個別承認が必要な操作を決めます。ログの閲覧権限やSlackの通知先も整理します。</p>
+              <span class="audit-project-result">作業計画のひな形・承認ルール</span>
+            </div>
+          </li>
+          <li>
+            <span class="audit-project-number" aria-hidden="true">03</span>
+            <div>
+              <h3>お客様の環境に構築・検証</h3>
+              <p>監査フック、ログ基盤、Slack連携を設定。通常時の記録に加え、計画外の参照・書き込み、重要操作の承認を試験します。</p>
+              <span class="audit-project-result">監査環境・試験結果</span>
+            </div>
+          </li>
+          <li>
+            <span class="audit-project-number" aria-hidden="true">04</span>
+            <div>
+              <h3>運用を始め、対象を広げる</h3>
+              <p>担当者と通知の確認・対応手順をすり合わせます。試験運用で得た記録をもとにルールを見直し、対象業務を広げます。</p>
+              <span class="audit-project-result">運用手順・対象拡大の判断</span>
+            </div>
+          </li>
+        </ol>
         <div class="audit-disclosures">
-          <details id="features">
-            <summary>操作ログの保管と監査の仕組み</summary>
-            <p>操作ログはお客様のGoogle Cloud環境のBigQueryに集約。秘密情報は記録時にマスキングします。計画外の読み取りは記録し、書き込みは制限します。重要操作の承認にはSlackを使います。</p>
-          </details>
           <details>
             <summary>対応環境と開発状況</summary>
-            <p>操作前の制御はClaude Codeが対象です。自社のLP制作エージェントでログ収集、計画承認、Slack通知を検証済みです。Claudeアプリの利用記録は、プランと組織設定に応じて確認します。</p>
+            <p>操作前の制御はClaude Codeが対象です。自社のLP制作エージェントを使い、開発環境でログ収集・計画承認・Slack通知を確認しています。Claudeアプリの利用記録は、プランと組織設定に応じて確認します。</p>
           </details>
         </div>
       </div>

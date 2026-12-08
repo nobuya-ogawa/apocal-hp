@@ -140,17 +140,87 @@
   text-wrap: balance;
 }
 
-#workflow h2,
-.audit-deployment h2 {
+.audit-section-head {
+  max-width: 690px;
+  margin: 0 auto clamp(21px, 3vw, 38px);
   text-align: center;
+}
+
+.audit-section-head p,
+.audit-risk-grid p,
+.audit-workflow p,
+.audit-project p {
+  color: var(--audit-quiet);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.audit-section-head p {
+  margin-top: 11px;
+  font-size: clamp(14px, 1.5vw, 17px);
+}
+
+.audit-band h3 {
+  font-size: clamp(15px, 1.65vw, 20px);
+  line-height: 1.4;
+  word-break: auto-phrase;
+}
+
+.audit-why {
+  border-bottom: 1px solid var(--audit-line);
+  background: #fff;
+}
+
+.audit-risk-grid,
+.audit-project {
+  display: grid;
+  gap: 12px;
+}
+
+.audit-risk-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.audit-risk-grid article,
+.audit-project > li {
+  padding: clamp(14px, 2.25vw, 25px);
+  border: 1px solid var(--audit-line);
+  border-radius: 14px;
+  background: #fff9f3;
+}
+
+.audit-risk-grid .audit-icon {
+  margin-bottom: 11px;
+  color: var(--audit-orange);
+  font-size: clamp(24px, 2.9vw, 36px);
+}
+
+.audit-risk-grid p,
+.audit-project p {
+  margin-top: 6px;
+}
+
+.audit-source-link {
+  margin-top: 12px;
+  color: var(--audit-quiet);
+  font-size: 12px;
+  text-align: right;
+}
+
+.audit-source-link a:hover {
+  text-decoration: underline;
+}
+
+.audit-method {
+  background: #fff9f3;
 }
 
 .audit-workflow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  max-width: 890px;
-  margin: clamp(21px, 3vw, 38px) auto 0;
+  max-width: 1060px;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
@@ -158,6 +228,7 @@
 .audit-workflow > li {
   position: relative;
   display: grid;
+  align-content: start;
   justify-items: center;
   gap: 10px;
   min-width: 0;
@@ -193,9 +264,10 @@
   color: #fff;
 }
 
-.audit-workflow strong {
-  font-size: clamp(11px, 1.5vw, 18px);
-  line-height: 1.35;
+.audit-workflow p {
+  max-width: 17em;
+  padding-inline: 9px;
+  font-size: 13px;
 }
 
 .audit-example {
@@ -213,6 +285,13 @@
 .audit-example-label {
   margin-bottom: 8px;
   color: #ffc39d;
+}
+
+.audit-example-lead {
+  margin-top: 10px;
+  color: #f3d7c6;
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .audit-example-map {
@@ -293,6 +372,45 @@
   inset: -15px auto 100% 75%;
   border-left: 2px dotted #ffac7e;
   content: "";
+}
+
+.audit-project {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-project > li {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.7vw, 20px);
+  background: #fff;
+}
+
+.audit-project-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(36px, 4.5vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 9px;
+  background: #ffede0;
+  color: var(--audit-orange);
+  font-size: clamp(14px, 2vw, 23px);
+  font-weight: 800;
+}
+
+.audit-project-result {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f9eee4;
+  color: #744023;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .audit-disclosures {
@@ -379,10 +497,24 @@
   }
 
   .audit-workflow {
-    gap: 5px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 21px 9px;
   }
 
   .audit-workflow > li:not(:last-child)::after {
-    width: calc(100% + 5px);
+    width: calc(100% + 9px);
+  }
+
+  .audit-workflow > li:nth-child(even)::after {
+    content: none;
+  }
+
+  .audit-risk-grid,
+  .audit-project {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit-source-link {
+    text-align: left;
   }
 }
