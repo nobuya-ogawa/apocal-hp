@@ -1649,50 +1649,840 @@ button[hidden],[hidden] {
 @media(min-width:801px) and (max-width:1100px){.product-stats .accuracy-rate strong{font-size:56px}}
 @media(max-width:560px){.product-stats .accuracy-rate strong{font-size:52px}}
 
-.home-audit {
-  border-block: 1px solid var(--line);
-  background: radial-gradient(ellipse at 75% 95%, #29150e 0%, transparent 60%), #0b0b0b;
+/* Agent tile: everyday AI + Apocal (company data as a relationship map) = sales/marketing hand. */
+.equation-art {
+  margin:26px auto 0;
+  padding:0 28px 30px;
+  width:100%;
+  max-width:540px;
+  background:radial-gradient(ellipse at 50% 70%,#ff6b231a,transparent 65%);
 }
-
-.home-audit-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 86px);
-  max-width: 1260px;
-  margin-inline: auto;
+.eq-inputs {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:stretch;
+  gap:10px;
 }
-
-.home-audit h2 {
-  margin-top: 12px;
-  color: #ffa274;
-  font-size: clamp(19px, 2vw, 26px);
-  font-weight: 800;
+.eq-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:16px 10px 14px;
+  border:1px solid #2e2c31;
+  border-radius:14px;
+  background:#141316;
+  text-align:center;
 }
-
-.home-audit-lead {
-  margin-top: 16px;
-  font: 500 clamp(29px, 3.15vw, 45px)/1.48 "Noto Serif JP", serif;
-  letter-spacing: -.03em;
+.eq-apocal {
+  border-color:#ff8a4b77;
+  background:linear-gradient(160deg,#21150f,#141113);
+  box-shadow:0 0 30px #e855241c;
 }
-
-.home-audit-description {
-  max-width: 34em;
-  margin-top: 18px;
-  color: #b5b5b9;
-  font-size: 15px;
-  line-height: 1.9;
+.eq-icon {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  border-radius:14px;
+  border:1px solid #3a383d;
+  background:#1c1b1f;
+  color:#d9d9dd;
 }
-
-@media (max-width: 960px) {
-  .home-audit-inner {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 670px;
+.eq-apocal .eq-icon {
+  border-color:#ffa97166;
+  background:#17100c;
+}
+.eq-apocal .eq-icon img {
+  object-fit:contain;
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+.eq-card strong {
+  margin-top:10px;
+  font-family:"Noto Serif JP",serif;
+  font-size:16px;
+  font-weight:500;
+}
+.eq-card small {
+  margin-top:2px;
+  color:#8c8c91;
+  font-size:10px;
+}
+.eq-apocal small { color:#ffa274; font-weight:700; }
+.eq-graph {
+  width:100%;
+  max-width:120px;
+  height:auto;
+  margin-top:8px;
+}
+.eq-note {
+  margin:auto 0 0;
+  padding-top:10px;
+  color:#8e8e93;
+  font-size:10px;
+  line-height:1.6;
+}
+.eq-apocal .eq-note { color:#cbbfb8; }
+.eq-op {
+  align-self:center;
+  color:#ff9565;
+  font-size:22px;
+  font-weight:300;
+}
+.eq-equals {
+  display:flex;
+  justify-content:center;
+  margin:8px 0;
+}
+.eq-equals span {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--orange);
+  color:#17100a;
+  font-size:18px;
+  font-weight:700;
+  box-shadow:0 0 20px #ff6b2b55;
+}
+.eq-result {
+  padding:16px;
+  border:1px solid #ff8a4b;
+  border-radius:14px;
+  background:linear-gradient(160deg,#2a170d,#17100c);
+  box-shadow:0 0 44px #ff6b2b26;
+  text-align:center;
+}
+.eq-result-title {
+  margin:0;
+  font-family:"Noto Serif JP",serif;
+  font-size:18px;
+}
+.eq-result-title b {
+  margin-left:4px;
+  color:#ffb184;
+  font-weight:600;
+  font-size:22px;
+}
+.eq-result ul {
+  list-style:none;
+  margin:12px 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+}
+.eq-result li {
+  padding:7px 6px;
+  border:1px solid #5a3a28;
+  border-radius:8px;
+  background:#120d0b;
+  color:#f0e4dc;
+  font-size:11px;
+  line-height:1.45;
+}
+@media (max-width:800px) {
+  .equation-art { padding:0 14px 24px; }
+  .eq-card strong { font-size:14px; }
+  .eq-result li { font-size:10px; }
+}
+@media (max-width:400px) {
+  .eq-result ul { grid-template-columns:1fr; }
+}
+/* Apocal Audit: full-width tile above the other two solutions. */
+.audit-tile {
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.5fr);
+  align-items:stretch;
+  background:radial-gradient(ellipse at 72% 60%,#ff6b2314,transparent 62%),#0e0e10;
+}
+.audit-tile-copy {
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid #222225;
+}
+.audit-tile-copy .tile-detail {
+  padding-top:40px;
+}
+.oversight {
+  margin:0;
+  padding:44px clamp(20px,3vw,44px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 34px minmax(0,.62fr) 34px minmax(0,1.3fr);
+  align-items:center;
+  min-width:0;
+}
+.oversight-col {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.oversight-step {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin:0 0 18px;
+  color:#d9d4d1;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.oversight-step span {
+  font-family:Manrope,sans-serif;
+  color:#ff9565;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.12em;
+}
+.plan-card {
+  width:100%;
+  padding:18px 16px;
+  border:1px solid #6a3d27;
+  border-radius:10px;
+  background:linear-gradient(160deg,#21150f,#151112);
+  box-shadow:0 12px 30px #0007;
+}
+.plan-label {
+  margin:0;
+  color:#ffa274;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.08em;
+}
+.plan-card strong {
+  display:block;
+  margin-top:8px;
+  font-family:"Noto Serif JP",serif;
+  font-size:15px;
+  font-weight:500;
+  line-height:1.6;
+}
+.plan-card ul {
+  list-style:none;
+  margin:14px 0 0;
+  padding:12px 0 0;
+  border-top:1px solid #3a2a22;
+  display:grid;
+  gap:7px;
+}
+.plan-card li {
+  display:flex;
+  gap:10px;
+  color:#c9c3bf;
+  font-size:11px;
+}
+.plan-card li span {
+  color:#8b7e77;
+  min-width:2.4em;
+}
+.oversight-link {
+  position:relative;
+  height:1px;
+  margin-top:30px;
+  background:linear-gradient(90deg,#6a3d27,#ff8a4b88,#6a3d27);
+}
+.oversight-link i {
+  position:absolute;
+  top:-2px;
+  left:0;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#ffb184;
+  box-shadow:0 0 10px #ff7a3a;
+  animation:oversight-pulse 2.4s linear infinite;
+}
+.oversight-link + .oversight-col + .oversight-link i {
+  animation-delay:1.2s;
+}
+@keyframes oversight-pulse {
+  0% { left:0; opacity:0; }
+  15% { opacity:1; }
+  85% { opacity:1; }
+  100% { left:calc(100% - 5px); opacity:0; }
+}
+.agent-runner {
+  position:relative;
+  width:92px;
+  height:92px;
+  display:grid;
+  place-items:center;
+}
+.runner-ring {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  border:1px dashed #ff8a4b77;
+  animation:runner-spin 14s linear infinite;
+}
+.runner-ring::after {
+  content:"";
+  position:absolute;
+  top:-4px;
+  left:50%;
+  width:7px;
+  height:7px;
+  margin-left:-3.5px;
+  border-radius:50%;
+  background:#ff9565;
+  box-shadow:0 0 12px #ff6b2b;
+}
+@keyframes runner-spin { to { transform:rotate(360deg); } }
+.runner-core {
+  width:64px;
+  height:64px;
+  display:grid;
+  place-items:center;
+  border-radius:19px;
+  border:1px solid #ffa97166;
+  background:linear-gradient(145deg,#1d1d22,#121215);
+  box-shadow:0 0 36px #e8552424,inset 0 1px 8px #ffffff0d;
+  color:#ffb184;
+}
+.runner-label {
+  margin:14px 0 0;
+  text-align:center;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.6;
+}
+.runner-label small {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#a6e3b0;
+  font-size:10px;
+  font-weight:500;
+}
+.runner-label small::before {
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#7fd68f;
+  box-shadow:0 0 8px #7fd68f;
+  animation:runner-blink 1.6s ease-in-out infinite;
+}
+@keyframes runner-blink { 50% { opacity:.3; } }
+.oversight-events {
+  list-style:none;
+  margin:0;
+  padding:0;
+  width:100%;
+  display:grid;
+  gap:8px;
+}
+.oversight-events li {
+  --tone:#8fd49b;
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border:1px solid #2a2a2e;
+  border-left:2px solid var(--tone);
+  border-radius:8px;
+  background:#141416;
+  animation:event-in 8s ease-out infinite both;
+}
+.oversight-events li:nth-child(2) { animation-delay:.6s; }
+.oversight-events li:nth-child(3) { animation-delay:1.2s; }
+@keyframes event-in {
+  0% { opacity:0; transform:translateX(-10px); }
+  6%, 88% { opacity:1; transform:none; }
+  100% { opacity:0; }
+}
+.oversight-events .is-stop { --tone:#ff8a5c; background:#1c1311; border-color:#4a2a1f; border-left-color:var(--tone); }
+.oversight-events .is-ask { --tone:#f2c46d; background:#1a1710; border-color:#433722; border-left-color:var(--tone); }
+.ev-mark {
+  width:22px;
+  height:22px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--tone) 16%,transparent);
+  color:var(--tone);
+  font-size:11px;
+  font-weight:800;
+}
+.ev-text {
+  min-width:0;
+  font-size:13px;
+  font-weight:600;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.ev-status {
+  color:var(--tone);
+  font-size:10px;
+  font-weight:600;
+  white-space:nowrap;
+}
+.plan-approved {
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  margin:14px 0 0;
+  padding:4px 10px;
+  border:1px solid #ffa27466;
+  border-radius:999px;
+  color:#ffc2a2;
+  font-size:10px;
+  font-weight:700;
+}
+.plan-approved::before {
+  content:"✓";
+  font-size:10px;
+}
+.runner-note {
+  margin:14px 0 0;
+  padding:6px 10px;
+  border:1px dashed #5a4034;
+  border-radius:6px;
+  color:#c9c3bf;
+  font-size:10px;
+  line-height:1.6;
+  text-align:center;
+}
+.oversight-report {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  margin:12px 0 0;
+  padding:10px 12px;
+  border:1px solid #2a2a2e;
+  border-radius:8px;
+  color:#b9b9be;
+  font-size:11px;
+}
+.oversight-report span[aria-hidden] {
+  color:#ff9565;
+}
+/* Apocal Audit frames steps 01–03 as one managed system. */
+.oversight-wrap {
+  min-width:0;
+  display:flex;
+  align-items:center;
+  padding:48px clamp(16px,2vw,28px) 24px;
+}
+.oversight {
+  position:relative;
+  width:100%;
+  border:1px solid #ff8a4b55;
+  border-radius:18px;
+  background:linear-gradient(180deg,#ff6b2b0d,transparent 40%);
+  box-shadow:0 0 0 6px #ff6b2b08,0 20px 60px #0006;
+  padding-top:54px;
+}
+.oversight-badge {
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translate(-50%,-50%);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:7px 16px 7px 7px;
+  border:1px solid #ff8a4b88;
+  border-radius:999px;
+  background:#120d0b;
+  box-shadow:0 0 30px #ff6b2b33;
+}
+.badge-logo {
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#27190f,#17100c);
+  border:1px solid #ffa97166;
+}
+.badge-logo img {
+  object-fit:contain;
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+.badge-text {
+  display:flex;
+  flex-direction:column;
+  line-height:1.3;
+}
+.badge-text strong {
+  font-family:"Noto Serif JP",serif;
+  font-size:14px;
+  font-weight:500;
+}
+.badge-text small {
+  color:#ffb184;
+  font-size:10px;
+  font-weight:600;
+}
+.oversight-col {
+  align-self:stretch;
+}
+.oversight-body {
+  flex:1;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+@media (max-width:720px) {
+  .oversight { padding-top:48px; }
+  .oversight-agent .oversight-body { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:14px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .oversight-link i,.runner-ring,.runner-label small::before,.oversight-events li { animation:none; }
+  .oversight-link i { display:none; }
+}
+@media (max-width:1100px) {
+  .audit-tile { grid-template-columns:minmax(0,1fr); }
+  .audit-tile-copy { border-right:0; border-bottom:1px solid #222225; }
+  .audit-tile-copy .tile-detail { padding-top:28px; max-width:720px; margin-inline:auto; text-align:left; }
+}
+@media (max-width:720px) {
+  .oversight {
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto;
+    padding:32px 20px 36px;
+    max-width:440px;
+    margin-inline:auto;
+    width:100%;
   }
+  .oversight-link {
+    width:1px;
+    height:30px;
+    margin:14px auto;
+    background:linear-gradient(180deg,#6a3d27,#ff8a4b88,#6a3d27);
+  }
+  .oversight-link i { left:-2px; animation-name:oversight-pulse-v; }
+  @keyframes oversight-pulse-v {
+    0% { top:0; opacity:0; }
+    15%, 85% { opacity:1; }
+    100% { top:calc(100% - 5px); opacity:0; }
+  }
+  .oversight-step { margin-bottom:12px; }
+  .oversight-agent { flex-direction:row; justify-content:center; gap:16px; flex-wrap:wrap; }
+  .oversight-agent .oversight-step { width:100%; justify-content:center; }
+  .agent-runner { width:72px; height:72px; }
+  .runner-core { width:50px; height:50px; border-radius:15px; }
+  .runner-core svg { width:28px; height:28px; }
+  .oversight-wrap { padding:34px 12px 12px; }
+  .oversight-badge { white-space:nowrap; }
+  .runner-label { margin:0; text-align:left; }
+  .runner-note { margin:0; }
+}
+@media (max-width:400px) {
+  .oversight-events li { grid-template-columns:22px minmax(0,1fr); }
+  .ev-status { grid-column:2; margin-top:-6px; }
 }
 
-@media (max-width: 520px) {
-  .home-audit {
-    padding-inline: 20px;
-  }
+/* Let the consulting visual fill the row so both tiles end level. */
+.solution-tile .consulting-art {
+  flex:1;
+  height:auto;
+  min-height:320px;
+  padding:24px 0 56px;
+}
+.consulting-art .growth-path { top:auto; bottom:-150px; }
+.consulting-art .path-two { bottom:-135px; }
+.consulting-art .path-three { bottom:-120px; }
+.consulting-art .service-coverage { width:min(420px,calc(100% - 48px)); }
+.consulting-art .coverage-list { gap:12px; }
+.consulting-art .coverage-list li { padding:20px 12px; }
+.consulting-art .coverage-label { margin-bottom:24px; }
+@media(max-width:800px) {
+  .consulting-art .coverage-list li { padding:12px 6px; }
+}
+
+/* Mission: the lineage of world-changing inventions, ending with Apocal. */
+.inventions {
+  max-width:1280px;
+  margin:clamp(56px,7vw,96px) auto 0;
+  text-align:center;
+}
+.inventions-lead {
+  margin:0;
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(20px,2.2vw,30px);
+  font-weight:500;
+  letter-spacing:-.02em;
+  color:#e9e4e1;
+}
+.sp-br { display:none; }
+.invention-line {
+  position:relative;
+  list-style:none;
+  margin:clamp(36px,4vw,56px) 0 0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:14px;
+}
+.invention-line::before {
+  content:"";
+  position:absolute;
+  left:4%;
+  right:4%;
+  top:calc(clamp(96px,9vw,128px) + 14px);
+  height:1px;
+  background:linear-gradient(90deg,#2a2a2e,#4a3a33 60%,#ff6b2b);
+}
+.invention {
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  min-width:0;
+}
+.invention-art {
+  width:100%;
+  height:clamp(96px,9vw,128px);
+  display:grid;
+  place-items:center;
+  color:#bdb3ad;
+}
+.invention-art svg {
+  width:86%;
+  max-width:150px;
+  height:auto;
+}
+.invention-art .ac { stroke:#ff9565; }
+.invention-art .ac-fill { fill:#ff6b2b; stroke:#ff9565; }
+.invention-year {
+  position:relative;
+  margin:22px 0 0;
+  padding-top:14px;
+  font-family:Manrope,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  color:#8f8a87;
+}
+.invention-year::before {
+  content:"";
+  position:absolute;
+  top:-6px;
+  left:50%;
+  width:9px;
+  height:9px;
+  margin-left:-4.5px;
+  border-radius:50%;
+  background:#080808;
+  border:1px solid #6b5a52;
+}
+.invention h3 {
+  margin:6px 0 0;
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(16px,1.5vw,20px);
+  font-weight:500;
+  color:#f5f5f7;
+}
+.invention-copy {
+  margin:10px 0 0;
+  color:#97979c;
+  font-size:12px;
+  line-height:1.9;
+}
+.invention-next .invention-art { color:#ff9565; }
+.next-mark {
+  width:84px;
+  height:84px;
+  display:grid;
+  place-items:center;
+  border-radius:24px;
+  border:1px solid #ffa971aa;
+  background:linear-gradient(145deg,#27190f,#17100c);
+  box-shadow:0 0 50px #ff6b2b55,inset 0 1px 8px #ffa66c22;
+  animation:next-glow 3.2s ease-in-out infinite;
+}
+.next-mark img {
+  object-fit:contain;
+  filter:invert(1) hue-rotate(180deg);
+  mix-blend-mode:screen;
+}
+@keyframes next-glow {
+  50% { box-shadow:0 0 80px #ff6b2b88,inset 0 1px 8px #ffa66c33; }
+}
+.invention-next .invention-year { color:#ff9565; }
+.invention-next .invention-year::before {
+  background:#ff6b2b;
+  border-color:#ffb184;
+  box-shadow:0 0 12px #ff6b2b;
+}
+.invention-next h3 { color:#ffb184; font-family:Manrope,sans-serif; font-weight:700; letter-spacing:.08em; }
+.invention-next .invention-copy { color:#e5d6cc; }
+.inventions-close {
+  margin:clamp(40px,5vw,64px) 0 0;
+  font-family:"Noto Serif JP",serif;
+  font-size:clamp(22px,2.6vw,36px);
+  font-weight:500;
+  letter-spacing:-.02em;
+  background:linear-gradient(90deg,#f5f5f7,#ffb184);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+@media (prefers-reduced-motion:reduce) {
+  .next-mark { animation:none; }
+}
+@media (max-width:900px) {
+  .invention-line { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:40px; }
+  .invention-line::before { display:none; }
+  .invention-year::before { display:none; }
+  .invention-year { margin-top:12px; padding-top:0; }
+}
+@media (max-width:560px) {
+  .sp-br { display:inline; }
+  .invention-line { grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 12px; }
+  .invention-art { height:92px; }
+  .invention-copy { font-size:11px; }
+  .next-mark { width:72px; height:72px; border-radius:20px; }
+}
+/* Start both tiles' descriptions on the same line. */
+@media(min-width:561px) {
+  .agent-tile .equation-art { flex:1; display:flex; flex-direction:column; justify-content:center; }
+  .agent-tile .tile-detail,
+  .consulting-tile .tile-detail { margin-top:0; min-height:178px; }
+}
+
+/* Inventions: real photos, unified as monochrome prints; Apocal stays in colour. */
+.invention-line::before { display:none; }
+.invention-art.invention-photo,
+.invention-next .invention-art {
+  height:auto;
+  aspect-ratio:4/5;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  background:#111;
+  border:1px solid #2a2a2e;
+}
+.invention-photo img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  filter:grayscale(1) contrast(1.08) brightness(.82);
+  transition:filter .6s ease,transform .8s ease;
+}
+.invention-photo::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 55%,#080808cc);
+  pointer-events:none;
+}
+.invention:hover .invention-photo img {
+  filter:grayscale(.15) contrast(1.05) brightness(.95);
+  transform:scale(1.04);
+}
+.invention-next .invention-art {
+  display:grid;
+  place-items:center;
+  border-color:#ff8a4b88;
+  background:radial-gradient(circle at 50% 45%,#ff6b2b33,transparent 65%),#120c09;
+  box-shadow:0 0 50px #ff6b2b26;
+}
+.invention-year {
+  width:100%;
+}
+.invention-year::after {
+  content:"";
+  position:absolute;
+  top:-2px;
+  left:50%;
+  width:calc(100% + 14px);
+  height:1px;
+  background:#3a3330;
+}
+.invention:nth-child(5) .invention-year::after { background:linear-gradient(90deg,#3a3330,#ff6b2b); }
+.invention-next .invention-year::after { display:none; }
+.invention-year::before { z-index:1; }
+.inventions-credits {
+  max-width:900px;
+  margin:28px auto 0;
+  color:#6a6a6f;
+  font-size:10px;
+  line-height:1.8;
+}
+.inventions-credits a { text-decoration:underline; text-underline-offset:2px; }
+.inventions-credits a:hover { color:#bdbdc2; }
+@media (prefers-reduced-motion:reduce) {
+  .invention-photo img { transition:none; }
+  .invention:hover .invention-photo img { transform:none; }
+}
+@media (max-width:900px) {
+  .invention-year::after { display:none; }
+}
+@media (max-width:560px) {
+  .invention-art.invention-photo, .invention-next .invention-art { height:auto; }
+}
+
+/* Inventions: five photos in one row, no labels. */
+.inventions { margin-top:clamp(48px,6vw,80px); }
+.invention-line {
+  margin-top:0;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+@media (max-width:900px) {
+  .invention-line { grid-template-columns:repeat(3,minmax(0,1fr)); row-gap:14px; }
+}
+@media (max-width:560px) {
+  .invention-line { gap:10px; }
+}
+
+/* Inventions collage: whole images, overlapping, layered. */
+.invention-line.invention-collage {
+  display:block;
+  position:relative;
+  width:100%;
+  max-width:1180px;
+  margin:0 auto;
+  aspect-ratio:1/.44;
+}
+.invention-collage .invention {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--w);
+  z-index:var(--z);
+  transition:transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.invention-collage .invention-art.invention-photo {
+  height:auto;
+  aspect-ratio:auto;
+  border-radius:10px;
+  border:1px solid #ffffff1f;
+  box-shadow:0 24px 60px #000c,0 2px 0 #ffffff0a inset;
+}
+.invention-collage .invention-photo img {
+  height:auto;
+  object-fit:fill;
+}
+.invention-collage .invention-photo::after {
+  background:linear-gradient(180deg,transparent 70%,#08080866);
+}
+.invention-collage .invention:hover {
+  z-index:20;
+  transform:translateY(-8px);
+}
+.invention-collage .invention:hover .invention-photo img { transform:none; }
+@media (prefers-reduced-motion:reduce) {
+  .invention-collage .invention { transition:none; }
+  .invention-collage .invention:hover { transform:none; }
+}
+@media (max-width:700px) {
+  .invention-line.invention-collage { aspect-ratio:1/1.5; }
+  .invention-collage .invention { left:var(--mx); top:var(--my); width:var(--mw); z-index:var(--mz); }
 }
