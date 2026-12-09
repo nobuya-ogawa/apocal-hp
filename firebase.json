@@ -11,17 +11,6 @@
       "scripts/**",
       "tests/**"
     ],
-    "headers": [
-      {
-        "regex": "^/audit(/(index\\.html)?)?$",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
-      }
-    ],
     "redirects": [
       {
         "source": "/member",
