@@ -1,6 +1,6 @@
 :root {
   --audit-accent: #ffa274;
-  --audit-muted: #bdbbc0;
+  --audit-muted: #c9c7cc;
   --audit-border: #302b2b;
   --audit-surface: #111012;
 }
@@ -265,7 +265,6 @@
   line-height: 1.55;
 }
 
-.audit-flow p,
 .audit-detail-list p {
   margin-top: 8px;
   color: var(--audit-muted);
@@ -273,8 +272,7 @@
   line-height: 1.85;
 }
 
-.audit-example,
-.audit-deployment {
+.audit-tone {
   background: #0d0c0d;
 }
 
@@ -333,9 +331,381 @@
   line-height: 1.8;
 }
 
+/* ---- 共通の見出し ---- */
+.audit-eyebrow {
+  margin-bottom: 10px;
+  color: var(--audit-accent);
+  font-family: Manrope, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.audit-section h2 + .audit-section-lead {
+  margin-top: 10px;
+}
+
+/* ---- ヒーローの3ステップ ---- */
+.audit-cycle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-cycle li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 7px;
+  border: 1px solid #5a3a2e;
+  border-radius: 999px;
+  background: #1d1513;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.audit-cycle li span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--audit-accent);
+  color: #1a0f0b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---- なぜ今 ---- */
+.audit-why {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-why > li {
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--audit-border);
+  border-radius: 12px;
+  background: var(--audit-surface);
+}
+
+.audit-why-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  min-height: 2.6em;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--audit-border);
+  color: var(--audit-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.audit-why-key em {
+  color: var(--audit-accent);
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(22px, 2.1vw, 28px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.audit-why h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.audit-why p:not(.audit-why-key) {
+  margin-top: 6px;
+  color: var(--audit-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* ---- 課題：今 → 解消後 ---- */
+.audit-ba {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-ba > li {
+  display: grid;
+  gap: 10px;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--audit-border);
+  border-radius: 12px;
+  background: var(--audit-surface);
+}
+
+.audit-ba h3 {
+  margin-bottom: 4px;
+  font-size: clamp(19px, 1.8vw, 23px);
+  line-height: 1.4;
+}
+
+.audit-before,
+.audit-after {
+  position: relative;
+  padding: 10px 14px 10px 44px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.audit-before::before,
+.audit-after::before {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.audit-before {
+  background: #18161a;
+  color: var(--audit-muted);
+}
+
+.audit-before::before {
+  background: #3a3439;
+  color: #d8d4da;
+  content: "今";
+}
+
+.audit-after {
+  border: 1px solid #375044;
+  background: #15211b;
+  color: #e9f6ee;
+  font-weight: 700;
+}
+
+.audit-after::before {
+  background: #acddbc;
+  color: #10201a;
+  content: "✓";
+}
+
+/* ---- 仕組み ---- */
+.audit-flow ul {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-flow ul li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--audit-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.audit-flow ul li::before {
+  position: absolute;
+  top: .7em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--audit-accent);
+  content: "";
+}
+
+.audit-flow ul strong {
+  color: var(--white, #f5f5f7);
+  font-weight: 700;
+}
+
+.audit-how-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.audit-panel {
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid var(--audit-border);
+  border-radius: 12px;
+  background: #0d0c0d;
+}
+
+.audit-panel h3 {
+  margin-bottom: 16px;
+  font-size: 17px;
+}
+
+.audit-levels {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-levels li {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.audit-levels p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.audit-level {
+  padding: 5px 0;
+  border: 1px solid;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.audit-level-ok { border-color: #375044; background: #1b2a23; color: #b0dfbf; }
+.audit-level-warn { border-color: #6f5a35; background: #2e2519; color: #ffd696; }
+.audit-level-stop { border-color: #7a3c33; background: #351c1a; color: #ff9d8a; }
+
+.audit-pipeline {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.audit-pipeline li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 12px 8px;
+  border: 1px solid #44302b;
+  border-radius: 8px;
+  background: #1a1414;
+  text-align: center;
+}
+
+.audit-pipeline li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -17px;
+  color: var(--audit-accent);
+  font-size: 14px;
+  transform: translateY(-50%);
+  content: "→";
+}
+
+.audit-pipeline strong {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.audit-pipeline span {
+  color: var(--audit-muted);
+  font-size: 11px;
+}
+
+/* ---- 導入の流れ ---- */
+.audit-steps {
+  display: grid;
+  margin: 30px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.audit-steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--audit-border);
+}
+
+.audit-steps li:first-child {
+  border-top: 1px solid var(--audit-border);
+}
+
+.audit-steps-num {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #704735;
+  border-radius: 50%;
+  background: #291c17;
+  color: var(--audit-accent);
+  font-family: Manrope, sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.audit-steps-do h3 {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.audit-steps-do p {
+  margin-top: 3px;
+  color: var(--audit-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.audit-steps-state {
+  position: relative;
+  padding: 10px 14px 10px 36px;
+  border-radius: 8px;
+  background: #1d1513;
+  color: #ffd9c6;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.audit-steps-state::before {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  color: var(--audit-accent);
+  content: "→";
+}
+
 @media (max-width: 920px) {
-  .audit-flow {
+  .audit-flow,
+  .audit-why {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-how-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -347,6 +717,19 @@
   .audit-hero-grid,
   .audit-detail-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit-ba {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit-steps li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px 14px;
+  }
+
+  .audit-steps-state {
+    grid-column: 2;
   }
 }
 
@@ -368,7 +751,16 @@
   }
 
   .audit-flow,
+  .audit-why,
   .audit-example-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .audit-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .audit-pipeline li:nth-child(2)::after {
+    content: none;
   }
 }
