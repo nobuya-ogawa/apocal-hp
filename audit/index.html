@@ -29,10 +29,11 @@
     <div class="header-inner">
       <a class="wordmark" href="/" aria-label="アポカル ホーム"><img src="/image/apocal_logo_3.png" width="139" height="28" alt="APOCAL"></a>
       <nav class="home-nav" id="homeNav" aria-label="メインナビゲーション">
-        <a href="#why">なぜ今</a>
-        <a href="#problems">解消する課題</a>
+        <a href="#about">AI監査とは</a>
         <a href="#how">仕組み</a>
-        <a href="#steps">導入の流れ</a>
+        <a href="#cases">ユースケース</a>
+        <a href="#steps">導入手順</a>
+        <a href="#faq">よくある質問</a>
         <a class="nav-contact" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
       </nav>
       <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="homeNav"><span></span><span></span></button>
@@ -40,239 +41,631 @@
   </header>
 
   <main id="main">
+    <!-- ページ内アイコン -->
+    <svg class="audit-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+      <symbol id="i-form" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 15h7M9 19h4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5l8 3v6c0 5-3.5 8.6-8 10.5-4.5-1.9-8-5.5-8-10.5v-6zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+      <symbol id="i-ledger" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14M6 9.5h3M6 13h3M15 9.5h3M15 13h3"/></symbol>
+      <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 3.5h6v3H9zM7 5H5v16h14V5h-2M8.5 12l2 2 4-4M8.5 17.5h7"/></symbol>
+      <symbol id="i-gate" viewBox="0 0 24 24"><path d="M4 21V8M2 21h5M4 9.5h17v3.5H4M9 9.5l-2.5 3.5M14 9.5l-2.5 3.5M19 9.5l-2.5 3.5M20 13v8"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 3v17h17M8 16v-4M12 16V8M16 16v-6M20 16V5"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+      <symbol id="i-person-check" viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M3 21c1-4.5 3.5-7 7-7 1.4 0 2.6.4 3.6 1.1M15 18l2 2 4-4"/></symbol>
+      <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l13 7-6 1.6L9.4 18z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M8.5 11l2 2 3.5-4"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M3.5 17a8.5 8.5 0 0 1 17 0M12 17l4.5-5.5M7 17h.5M17 17h-.5"/></symbol>
+      <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3 2.8 7 2.8s7-1.3 7-2.8"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></symbol>
+      <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9.5 17v-3M12 17v-6M14.5 17v-4M9.5 7h5"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6.5l2 2.5H21V19H3z"/></symbol>
+      <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V6.5a1.5 1.5 0 0 1 3 0V12M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.6 0-4-1.4-5.4-3.4l-1.8-3.3a1.5 1.5 0 0 1 2.4-1.8L8 15"/></symbol>
+      <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M8 3v3c0 3 4 4 4 6s-4 3-4 6v3M16 3v3c0 3-4 4-4 6s4 3 4 6v3"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3zM8 12h8"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 13l2 2 4-4"/></symbol>
+      <symbol id="i-window" viewBox="0 0 24 24"><path d="M3 4.5h18v15H3zM3 8.5h18M6 6.5h.5M8.5 6.5h.5"/><circle cx="12" cy="14" r="2.5"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3.4 3.2 14.6 0 18M12 3c-3.2 3.4-3.2 14.6 0 18"/></symbol>
+      <symbol id="i-globe-plan" viewBox="0 0 24 24"><path d="M20.5 10A9 9 0 1 0 10 20.8M3 12h9M12 3c2 2.2 2.8 5.4 2.7 8.5M12 3c-3.2 3.4-3.2 14.6 0 18"/><path d="M15 14.5h6.5V22H15zM16.5 18l1.3 1.3 2.4-2.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16 4.5 19.5 8 8.5 19zM14 6.5l3.5 3.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7zM21 3L10 13"/></symbol>
+      <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2zM12 10v5M12 18v.2"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4.5h16v11H10l-6 4.5zM8 9h8M8 12h5"/></symbol>
+      <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="3"/><path d="M12 8V4.5M9.5 13h.2M14.3 13h.2M9 19v2M15 19v2"/><circle cx="12" cy="3.5" r=".8"/></symbol>
+      <symbol id="i-stop-x" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3zM9 9l6 6M15 9l-6 6"/></symbol>
+      <symbol id="i-pause-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7M14 8.5v7"/></symbol>
+      <symbol id="i-check-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+    </svg>
+
+    <!-- ヒーロー -->
     <section class="audit-hero" aria-labelledby="audit-heading">
       <div class="audit-wrap audit-hero-grid">
         <div class="audit-hero-copy">
           <p class="audit-kicker">AIエージェントの業務管理・監査サービス</p>
           <h1 id="audit-heading">アポカルオーディット</h1>
           <p class="audit-hero-lead">AIエージェントに、<br>安心して仕事を任せるために。</p>
-          <ol class="audit-cycle" aria-label="監査の3つの手順">
-            <li><span>1</span>計画を決める</li>
-            <li><span>2</span>照合して止める</li>
-            <li><span>3</span>記録して報告する</li>
-          </ol>
+          <p class="audit-hero-description">AIエージェントには仕事を自動で進めさせたまま、すべての操作を計画と照合。計画外の動きだけを止め、全件を記録します。</p>
           <div class="audit-actions">
             <a class="pill pill-light" href="/contact/">導入を相談する <span aria-hidden="true">↗</span></a>
             <a class="audit-link" href="#how">仕組みを見る <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="audit-preview">
-          <figcaption class="audit-preview-header">
-            <span>エージェントの監査ログ</span>
-            <small>記録例</small>
+        <figure class="audit-ops">
+          <figcaption class="audit-ops-head">
+            <span class="audit-ops-live"><i></i>AIエージェントが自動で作業中</span>
+            <small>表示例</small>
           </figcaption>
-          <div class="audit-preview-body">
-            <div class="audit-preview-plan">
-              <p>承認済みの計画</p>
-              <strong>LPの改善案を検証する</strong>
-              <span>許可した公開範囲：プレビュー環境</span>
+          <div class="audit-ops-body" role="img" aria-label="3つのAIエージェントがそれぞれ自動で作業し、すべての操作がアポカルオーディットで計画と照合される。計画内の操作は実行、影響の大きい操作は担当者の承認待ち、計画外の操作は停止。すべての操作は記録される。">
+            <div class="audit-ops-grid">
+              <p class="audit-ops-col">AIエージェント</p>
+              <p class="audit-ops-col is-gate">監査</p>
+              <p class="audit-ops-col is-out">判定</p>
+              <div class="audit-ops-gate">
+                <svg class="ic"><use href="#i-shield"/></svg>
+                <span>計画と<br>照合</span>
+              </div>
+              <div class="audit-ops-agent is-ok">
+                <div class="audit-ops-card">
+                  <span class="audit-ops-bot"><svg class="ic"><use href="#i-bot"/></svg></span>
+                  <p><strong>LP制作</strong><span>プレビューに公開</span></p>
+                  <i class="audit-ops-progress"></i>
+                </div>
+              </div>
+              <p class="audit-ops-verdict is-ok"><b><svg class="ic"><use href="#i-check"/></svg>実行</b><small>計画内</small></p>
+              <div class="audit-ops-agent is-wait">
+                <div class="audit-ops-card">
+                  <span class="audit-ops-bot"><svg class="ic"><use href="#i-bot"/></svg></span>
+                  <p><strong>サイト運用</strong><span>本番サイトに反映</span></p>
+                  <i class="audit-ops-progress"></i>
+                </div>
+              </div>
+              <p class="audit-ops-verdict is-wait"><b><svg class="ic"><use href="#i-pause"/></svg>承認待ち</b><small>影響が大きい</small></p>
+              <div class="audit-ops-agent is-stop">
+                <div class="audit-ops-card">
+                  <span class="audit-ops-bot"><svg class="ic"><use href="#i-bot"/></svg></span>
+                  <p><strong>営業リサーチ</strong><span>Gmailを参照</span></p>
+                  <i class="audit-ops-progress"></i>
+                </div>
+              </div>
+              <p class="audit-ops-verdict is-stop"><b><svg class="ic"><use href="#i-x"/></svg>停止</b><small>計画外</small></p>
             </div>
-            <ol class="audit-events" aria-label="操作履歴">
-              <li>
-                <div><strong>プレビュー環境に反映</strong><span>承認された公開範囲で実行</span></div>
-                <span class="audit-event-status">計画内</span>
-              </li>
-              <li class="audit-event-warning">
-                <div><strong>本番サイトへの反映を試行</strong><span>計画の範囲外のため停止</span></div>
-                <span class="audit-event-status">停止</span>
-              </li>
-            </ol>
+            <div class="audit-ops-foot">
+              <div class="audit-ops-human">
+                <span><svg class="ic"><use href="#i-person-check"/></svg></span>
+                <p><strong>担当者</strong>承認待ちの1件だけ確認</p>
+              </div>
+              <div class="audit-ops-log">
+                <span><svg class="ic"><use href="#i-db"/></svg></span>
+                <p><strong>全操作を記録</strong>月次でレポート</p>
+              </div>
+            </div>
           </div>
         </figure>
       </div>
     </section>
 
-    <section class="audit-section" id="why" aria-labelledby="why-heading">
+    <!-- AI監査とは -->
+    <section class="audit-section" id="about" aria-labelledby="about-heading">
       <div class="audit-wrap">
-        <p class="audit-eyebrow">Why now</p>
-        <h2 id="why-heading">なぜ今、AI監査が必要なのか</h2>
-        <ul class="audit-why">
-          <li>
-            <p class="audit-why-key">答える<span aria-hidden="true">→</span><em>実行する</em></p>
-            <h3>AIが自分で手を動かす</h3>
-            <p>ファイル編集から外部への公開・送信まで。間違いがそのまま実害になります。</p>
-          </li>
-          <li>
-            <p class="audit-why-key"><em>数百回</em>／日</p>
-            <h3>人の目では追えない</h3>
-            <p>1人のAIが1日に使うツールの回数。全部を人が承認するのは無理です。</p>
-          </li>
-          <li>
-            <p class="audit-why-key"><em>説明責任</em></p>
-            <h3>管理方法を問われる</h3>
-            <p>内部統制、ISO/IEC 42001、取引先のセキュリティチェックで聞かれます。</p>
-          </li>
-          <li>
-            <p class="audit-why-key">試用<span aria-hidden="true">→</span><em>業務へ</em></p>
-            <h3>事故の前に仕組みを</h3>
-            <p>仕組みを先に入れた会社だけが、任せる範囲を安心して広げられます。</p>
-          </li>
+        <p class="audit-eyebrow">What is AI audit</p>
+        <h2 id="about-heading">AI監査とは</h2>
+        <p class="audit-section-lead">AIエージェントと社内外のシステムのあいだに立ち、<strong>決めた範囲の仕事だけをさせる</strong>仕組みです。</p>
+
+        <figure class="audit-about">
+          <div class="audit-about-diagram" role="img" aria-label="人がAIに仕事を頼み、AIの操作はすべて監査を通ってからシステムに届く。監査は範囲外の操作を止め、全操作を記録する。">
+            <div class="audit-node">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="16" r="8"/><path d="M8 42c2-9 8-14 16-14s14 5 16 14"/></svg>
+              <strong>人</strong>
+              <span>仕事を頼み、計画を承認</span>
+            </div>
+            <div class="audit-about-arrow"><span>依頼</span></div>
+            <div class="audit-node">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="13" width="30" height="24" rx="6"/><circle cx="19" cy="25" r="2.5"/><circle cx="29" cy="25" r="2.5"/><path d="M24 6v7M18 42h12"/></svg>
+              <strong>AIエージェント</strong>
+              <span>自分でツールを操作</span>
+            </div>
+            <div class="audit-about-arrow"><span>操作</span></div>
+            <div class="audit-node audit-node-gate">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5l16 6v11c0 10-7 17-16 21C15 39 8 32 8 22V11z"/><path d="M17 24l5 5 9-10"/></svg>
+              <strong>アポカルオーディット</strong>
+              <span>計画と照合・記録</span>
+            </div>
+            <div class="audit-about-arrow"><span>許可分だけ</span></div>
+            <div class="audit-node">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="11" rx="3"/><rect x="7" y="27" width="34" height="11" rx="3"/><path d="M13 14.5h2M13 32.5h2"/></svg>
+              <strong>システム・外部</strong>
+              <span>本番サイト・顧客・SaaS</span>
+            </div>
+          </div>
+          <figcaption>AIの操作は、すべて監査を通ってからシステムに届きます。</figcaption>
+        </figure>
+
+        <ul class="audit-about-points">
+          <li><em>守らせる</em><p>頼んだ範囲を超える操作は、実行前に止まる</p></li>
+          <li><em>残す</em><p>AIが何をしたかを、全件記録して検索できる</p></li>
+          <li><em>報告する</em><p>計画とのずれを、月次レポートで見える化</p></li>
         </ul>
       </div>
     </section>
 
-    <section class="audit-section audit-tone" id="problems" aria-labelledby="problems-heading">
+    <!-- なぜ今 -->
+    <section class="audit-section audit-tone" id="why" aria-labelledby="why-heading">
+      <div class="audit-wrap">
+        <p class="audit-eyebrow">Why now</p>
+        <h2 id="why-heading">なぜ今、AI監査が必要か</h2>
+        <p class="audit-section-lead">AIは「答える」道具から、「自分で手を動かす」働き手に変わりました。</p>
+
+        <ol class="audit-shift" aria-label="AIの使われ方の変化">
+          <li>
+            <span class="audit-shift-tag">これまで</span>
+            <h3>チャットで答える</h3>
+            <svg class="audit-shift-art" viewBox="0 0 200 110" role="img" aria-label="人が質問し、ボットが吹き出しで答える。人は答えを読んで確かめている。">
+              <circle cx="34" cy="50" r="11"/>
+              <path d="M14 100c2-17 10-26 20-26s18 9 20 26"/>
+              <path class="soft" d="M56 14h18a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H58l-10 8 2-8a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6z"/>
+              <path class="soft" d="M59.5 20.5a3.5 3.5 0 1 1 4.6 3.3c-.9.4-1.1 1-1.1 1.9M63 29.5v.2"/>
+              <circle class="ok" cx="66" cy="78" r="10"/>
+              <path class="ok" d="M61 78.5l3.5 3.5 6.5-7"/>
+              <path d="M98 20h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-6l12 10-22-10H98a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z"/>
+              <path class="soft" d="M102 30h30M102 40h20"/>
+              <rect x="148" y="58" width="38" height="30" rx="8"/>
+              <circle cx="161" cy="73" r="2.5"/>
+              <circle cx="173" cy="73" r="2.5"/>
+              <path d="M167 58v-8M156 98h22"/>
+              <circle cx="167" cy="47" r="3"/>
+            </svg>
+            <p>間違えても、人が読んで気づける</p>
+            <span class="audit-shift-bar" style="--risk: 25%"></span>
+            <small>影響の大きさ</small>
+          </li>
+          <li>
+            <span class="audit-shift-tag">いま</span>
+            <h3>自分でツールを操作</h3>
+            <svg class="audit-shift-art" viewBox="0 0 200 110" role="img" aria-label="人が横で見守る中、ボットが腕を伸ばしてファイル・メール・サイトを操作する。">
+              <circle cx="26" cy="52" r="10"/>
+              <path d="M8 100c2-16 9-24 18-24s16 8 18 24"/>
+              <path class="dash" d="M40 50l26 4"/>
+              <rect x="70" y="42" width="38" height="30" rx="8"/>
+              <circle cx="83" cy="57" r="2.5"/>
+              <circle cx="95" cy="57" r="2.5"/>
+              <path d="M89 42v-8M78 82h22"/>
+              <circle cx="89" cy="31" r="3"/>
+              <path class="acc" d="M108 52c16 0 20-28 36-28M108 57h38M108 62c16 0 20 28 36 28"/>
+              <circle class="acc fill" cx="145" cy="24" r="2.5"/>
+              <circle class="acc fill" cx="147" cy="57" r="2.5"/>
+              <circle class="acc fill" cx="145" cy="90" r="2.5"/>
+              <path d="M152 10h13l7 7v19h-20zM165 10v7h7M156 24h11M156 29h8"/>
+              <rect x="154" y="47" width="30" height="20" rx="2"/>
+              <path d="M154 49l15 10 15-10"/>
+              <rect x="152" y="79" width="36" height="24" rx="3"/>
+              <path d="M152 86h36M156 82.5h.5M160 82.5h.5"/>
+            </svg>
+            <p>ファイル編集から送信・公開まで実行</p>
+            <span class="audit-shift-bar" style="--risk: 62%"></span>
+            <small>影響の大きさ</small>
+          </li>
+          <li class="is-now">
+            <span class="audit-shift-tag">これから</span>
+            <h3>人が見ていない間も動く</h3>
+            <svg class="audit-shift-art" viewBox="0 0 200 110" role="img" aria-label="人は席を外していて、ボットが一人で複数のシステムを動かし続けている。警告と時計の印。">
+              <g class="faint">
+                <circle cx="22" cy="60" r="9"/>
+                <path d="M6 104c2-15 8-22 16-22s14 7 16 22"/>
+              </g>
+              <text x="30" y="46">Z</text>
+              <text class="small" x="41" y="37">z</text>
+              <path d="M64 8l11 19H53zM64 14v6M64 23.5v.2"/>
+              <rect x="72" y="46" width="38" height="30" rx="8"/>
+              <circle cx="85" cy="61" r="2.5"/>
+              <circle cx="97" cy="61" r="2.5"/>
+              <path d="M91 46v-8"/>
+              <circle cx="91" cy="35" r="3"/>
+              <circle cx="91" cy="95" r="10"/>
+              <path d="M91 89v6l4 3"/>
+              <path class="dash" d="M110 56c20 0 22-32 40-32M110 61l40-5M110 66c20 0 22 22 40 22"/>
+              <rect x="150" y="14" width="38" height="20" rx="4"/>
+              <rect x="150" y="46" width="38" height="20" rx="4"/>
+              <rect x="150" y="78" width="38" height="20" rx="4"/>
+              <path d="M165 24h16M165 56h16M165 88h16"/>
+              <circle class="fill" cx="157" cy="24" r="2"/>
+              <circle class="fill" cx="157" cy="56" r="2"/>
+              <circle class="fill" cx="157" cy="88" r="2"/>
+            </svg>
+            <p>間違いが、そのまま実害になる</p>
+            <span class="audit-shift-bar" style="--risk: 100%"></span>
+            <small>影響の大きさ</small>
+          </li>
+        </ol>
+
+        <div class="audit-why-block">
+          <h3 class="audit-why-title">だから、<br>先に仕組みが要る</h3>
+          <ul class="audit-why">
+            <li>
+              <p class="audit-why-key"><em>数百回</em>／日</p>
+              <div>
+                <h4>人の目では追えない</h4>
+                <p>1人のAIが1日に使うツールの回数。全部を人が承認するのは無理です。</p>
+              </div>
+            </li>
+            <li>
+              <p class="audit-why-key"><em>説明責任</em></p>
+              <div>
+                <h4>管理方法を問われる</h4>
+                <p>内部統制、ISO/IEC 42001、取引先のセキュリティチェックで聞かれます。</p>
+              </div>
+            </li>
+            <li>
+              <p class="audit-why-key"><em>事故の前に</em></p>
+              <div>
+                <h4>任せる範囲を広げるために</h4>
+                <p>仕組みを先に入れた会社だけが、安心して任せる範囲を広げられます。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 課題 -->
+    <section class="audit-section" id="problems" aria-labelledby="problems-heading">
       <div class="audit-wrap">
         <p class="audit-eyebrow">Problems</p>
         <h2 id="problems-heading">解消する4つの課題</h2>
         <ul class="audit-ba">
           <li>
+            <div class="audit-ba-head">
+              <svg class="audit-ba-icon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10M17 18a4 4 0 1 1 5 4v3M21 29v.5"/></svg>
+              <span class="audit-ba-num" aria-hidden="true">01</span>
+            </div>
             <h3>説明できない</h3>
-            <p class="audit-before">AIが何をしたか、後から誰も追えない</p>
-            <p class="audit-after">全操作の記録が残り、すぐ検索できる</p>
+            <p class="audit-before"><span class="audit-ba-label">いま</span>AIが何をしたか、後から誰も追えない</p>
+            <p class="audit-after"><span class="audit-ba-label"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>導入後</span>全操作の記録が残り、すぐ検索できる</p>
           </li>
           <li>
+            <div class="audit-ba-head">
+              <svg class="audit-ba-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="8" width="28" height="34" rx="4"/><path d="M17 19l3 3 6-6M17 32l3 3 6-6M30 19h2M30 32h2"/></svg>
+              <span class="audit-ba-num" aria-hidden="true">02</span>
+            </div>
             <h3>任せきれない</h3>
-            <p class="audit-before">毎回人が承認し、生産性が上がらない</p>
-            <p class="audit-after">決めた範囲は自動で進み、危険な操作だけ止まる</p>
+            <p class="audit-before"><span class="audit-ba-label">いま</span>毎回人が承認し、生産性が上がらない</p>
+            <p class="audit-after"><span class="audit-ba-label"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>導入後</span>決めた範囲は自動。危険な操作だけ止まる</p>
           </li>
           <li>
+            <div class="audit-ba-head">
+              <svg class="audit-ba-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h22M8 32h14"/><path d="M26 10l6 6-6 6M34 26l6 6-6 6"/><path d="M22 32h18"/></svg>
+              <span class="audit-ba-num" aria-hidden="true">03</span>
+            </div>
             <h3>指示と行動がずれる</h3>
-            <p class="audit-before">頼んだ以上のことをしても気づけない</p>
-            <p class="audit-after">事前の計画と実際の操作を照合できる</p>
+            <p class="audit-before"><span class="audit-ba-label">いま</span>頼んだ以上のことをしても気づけない</p>
+            <p class="audit-after"><span class="audit-ba-label"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>導入後</span>事前の計画と実際の操作を照合できる</p>
           </li>
           <li>
+            <div class="audit-ba-head">
+              <svg class="audit-ba-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9M18 25h14M18 32h14"/></svg>
+              <span class="audit-ba-num" aria-hidden="true">04</span>
+            </div>
             <h3>証跡がない</h3>
-            <p class="audit-before">監査や取引先に出せる根拠がない</p>
-            <p class="audit-after">記録と月次レポートを、そのまま証跡にできる</p>
+            <p class="audit-before"><span class="audit-ba-label">いま</span>監査や取引先に出せる根拠がない</p>
+            <p class="audit-after"><span class="audit-ba-label"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>導入後</span>記録と月次レポートを、そのまま証跡に</p>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="audit-section" id="how" aria-labelledby="how-heading">
+    <!-- 仕組み -->
+    <section class="audit-section audit-tone" id="how" aria-labelledby="how-heading">
       <div class="audit-wrap">
         <p class="audit-eyebrow">How it works</p>
         <h2 id="how-heading">計画を決め、照合して止め、記録して報告する</h2>
-        <ol class="audit-flow">
-          <li>
-            <span class="audit-step">01</span>
-            <h3>計画を決める</h3>
-            <ul>
-              <li>外部に影響が出る作業は、AIが<strong>先に計画を作成</strong></li>
-              <li>目的・期限・対象・許可する操作・上限・中止条件を明記</li>
-              <li><strong>人が承認</strong>。無人実行は管理者承認の計画をひも付け</li>
-            </ul>
-          </li>
-          <li>
-            <span class="audit-step">02</span>
-            <h3>照合して止める</h3>
-            <ul>
-              <li>各PCのフックが<strong>AIの全操作</strong>を受け取る</li>
-              <li>操作をL0〜L3に分類し、計画の範囲内かを照合</li>
-              <li>計画外は<strong>止めて計画を作り直させる</strong></li>
-            </ul>
-          </li>
-          <li>
-            <span class="audit-step">03</span>
-            <h3>記録して集める</h3>
-            <ul>
-              <li>秘密情報は<strong>伏せ字にしてから</strong>記録</li>
-              <li>AIの作業を止めずに、クラウドへ送信</li>
-              <li>会社の管理設定で配布。<strong>個人では外せない</strong></li>
-            </ul>
-          </li>
-          <li>
-            <span class="audit-step">04</span>
-            <h3>報告して直す</h3>
-            <ul>
-              <li><strong>月次レポート</strong>で計画とのずれを報告</li>
-              <li>止めた件数と誤検知も集計</li>
-              <li>結果をもとに<strong>判定ルールを調整</strong></li>
-            </ul>
-          </li>
-        </ol>
+        <p class="audit-section-lead">考え方は、会社の<strong>出張申請と経費精算</strong>と同じです。</p>
 
-        <div class="audit-how-grid">
-          <div class="audit-panel">
-            <h3>操作の影響に応じて扱いを変える</h3>
-            <ul class="audit-levels">
-              <li><span class="audit-level audit-level-ok">計画内</span><p>自動で進む。記録だけ残す</p></li>
-              <li><span class="audit-level audit-level-warn">計画外</span><p>止めて、AIに計画を作り直させる</p></li>
-              <li><span class="audit-level audit-level-stop">L3</span><p>本番反映・mainへのpushなど。AIの判断だけでは進めない</p></li>
-            </ul>
-          </div>
-          <div class="audit-panel">
-            <h3>記録の流れ</h3>
-            <ol class="audit-pipeline" aria-label="記録が届く順番">
-              <li><strong>各PCのフック</strong><span>一時保存</span></li>
-              <li><strong>監査API</strong><span>Cloud Run</span></li>
-              <li><strong>Pub/Sub</strong><span>受け渡し</span></li>
-              <li><strong>BigQuery</strong><span>保存・検索</span></li>
-            </ol>
-          </div>
+        <figure class="audit-analogy-box">
+          <figcaption><span>たとえ話</span>会社の手続きに置き換えると</figcaption>
+          <ol class="audit-analogy" aria-label="出張申請とAI監査の対応">
+            <li>
+              <span class="audit-analogy-icon"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg></span>
+              <div>
+                <p class="audit-analogy-co"><span>出張申請</span>行き先・予算を先に承認</p>
+                <p class="audit-analogy-ai"><em>AIでは</em><strong>① 計画を決める</strong></p>
+              </div>
+            </li>
+            <li>
+              <span class="audit-analogy-icon"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span>
+              <div>
+                <p class="audit-analogy-co"><span>規程チェック</span>申請外の支出は通らない</p>
+                <p class="audit-analogy-ai"><em>AIでは</em><strong>② 照合して止める</strong></p>
+              </div>
+            </li>
+            <li>
+              <span class="audit-analogy-icon"><svg class="ic" aria-hidden="true"><use href="#i-ledger"/></svg></span>
+              <div>
+                <p class="audit-analogy-co"><span>精算・帳簿</span>何に使ったかが残る</p>
+                <p class="audit-analogy-ai"><em>AIでは</em><strong>③ 記録して報告する</strong></p>
+              </div>
+            </li>
+          </ol>
+        </figure>
+
+        <div class="audit-walk">
+          <p class="audit-walk-title"><span>例</span>「LPの改善案を作って、プレビューで確認できるようにして」と頼んだとき</p>
+
+          <ol class="audit-walk-steps">
+            <!-- ① 計画 -->
+            <li class="audit-walk-step">
+              <span class="audit-walk-icon"><svg class="ic" aria-hidden="true"><use href="#i-clipboard"/></svg></span>
+              <div class="audit-walk-text">
+                <span class="audit-step">01</span>
+                <h3>計画を決める</h3>
+                <ul class="audit-walk-points">
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-out"/></svg>外部に影響が出る作業の前に、</li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg><span>AIが<strong>計画書</strong>を作り、</span></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-person-check"/></svg>人が承認します。</li>
+                </ul>
+              </div>
+              <div class="audit-card audit-plan-card">
+                <p class="audit-card-label">AIが作る計画書<span class="audit-chip audit-chip-ok">承認済み</span></p>
+                <dl>
+                  <div><dt><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>目的</dt><dd>LPの改善案を検証する</dd></div>
+                  <div><dt><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>対象</dt><dd>LPのファイル・プレビュー環境</dd></div>
+                  <div><dt><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg>してよい操作</dt><dd>編集、プレビューへの公開</dd></div>
+                  <div><dt><svg class="ic" aria-hidden="true"><use href="#i-hourglass"/></svg>上限</dt><dd>プレビューの公開は1日まで</dd></div>
+                  <div><dt><svg class="ic" aria-hidden="true"><use href="#i-stop"/></svg>中止条件</dt><dd>レビューで却下されたら止める</dd></div>
+                </dl>
+              </div>
+            </li>
+
+            <!-- ② 照合 -->
+            <li class="audit-walk-step">
+              <span class="audit-walk-icon"><svg class="ic" aria-hidden="true"><use href="#i-gate"/></svg></span>
+              <div class="audit-walk-text">
+                <span class="audit-step">02</span>
+                <h3>照合して止める</h3>
+                <ul class="audit-walk-points">
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg>AIが操作するたびに、</li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span><strong>計画の範囲内か</strong>を自動で照合。</span></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-gauge"/></svg>影響の大きさでも扱いを変えます。</li>
+                </ul>
+              </div>
+              <div class="audit-card audit-gate">
+                <p class="audit-card-label">操作ごとの判定</p>
+                <div class="audit-gate-flow">
+                  <p class="audit-gate-col" aria-hidden="true">操作</p>
+                  <p class="audit-gate-col is-gate" aria-hidden="true">監査</p>
+                  <p class="audit-gate-col is-verdict" aria-hidden="true">判定</p>
+                  <div class="audit-gate-pillar" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></div>
+                  <ol class="audit-gate-list">
+                    <li>
+                      <span class="audit-gate-op"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>ファイルを読む・編集する</span>
+                      <span class="audit-gate-mini" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+                      <span class="audit-chip audit-chip-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>自動で進む</span>
+                    </li>
+                    <li>
+                      <span class="audit-gate-op"><svg class="ic" aria-hidden="true"><use href="#i-window"/></svg>プレビューに公開する</span>
+                      <span class="audit-gate-mini" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+                      <span class="audit-chip audit-chip-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>計画内なので進む</span>
+                    </li>
+                    <li>
+                      <span class="audit-gate-op"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>本番サイトに反映する</span>
+                      <span class="audit-gate-mini" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+                      <span class="audit-chip audit-chip-stop"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>計画外なので停止</span>
+                    </li>
+                    <li>
+                      <span class="audit-gate-op"><svg class="ic" aria-hidden="true"><use href="#i-globe-plan"/></svg>計画にある本番反映</span>
+                      <span class="audit-gate-mini" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+                      <span class="audit-chip audit-chip-wait"><svg class="ic" aria-hidden="true"><use href="#i-pause"/></svg>人の承認を待つ</span>
+                    </li>
+                  </ol>
+                </div>
+              </div>
+            </li>
+
+            <!-- ③ 記録・報告 -->
+            <li class="audit-walk-step">
+              <span class="audit-walk-icon"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+              <div class="audit-walk-text">
+                <span class="audit-step">03</span>
+                <h3>記録して報告する</h3>
+                <ul class="audit-walk-points">
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>止めた操作も含めて<strong>全件を記録</strong>。</span></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>秘密情報は伏せ字にしてから保存し、</li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-report"/></svg>月次で報告します。</li>
+                </ul>
+              </div>
+              <div class="audit-card audit-report">
+                <ol class="audit-log-flow" aria-label="記録の流れ">
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg><span>操作</span></li>
+                  <li class="is-mask"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span>伏せ字</span><code>token: ••••</code></li>
+                  <li><svg class="ic" aria-hidden="true"><use href="#i-db"/></svg><span>保存</span></li>
+                  <li class="is-report"><svg class="ic" aria-hidden="true"><use href="#i-report"/></svg><span>月次レポート</span></li>
+                </ol>
+                <p class="audit-card-label">月次レポート<span class="audit-card-sub">表示例</span></p>
+                <div class="audit-report-bars" role="img" aria-label="操作の内訳の表示例。計画内で自動実行が大半、承認待ちと停止はわずか。">
+                  <span class="is-ok" style="--w: 86%"></span><span class="is-wait" style="--w: 9%"></span><span class="is-stop" style="--w: 5%"></span>
+                </div>
+                <ul class="audit-report-legend">
+                  <li class="is-ok">計画内で自動実行</li>
+                  <li class="is-wait">人の承認を経て実行</li>
+                  <li class="is-stop">計画外で停止</li>
+                </ul>
+                <p class="audit-report-note">止めた件数と誤検知を集計し、<strong>判定ルールを調整</strong>します。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="audit-levels-wrap">
+          <h3>操作の影響の大きさで、止め方を変える</h3>
+          <ol class="audit-scale">
+            <li class="lv0"><span class="audit-scale-lv"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>L0</span><strong>読むだけ</strong><small>参照・検索</small><em>記録のみ</em></li>
+            <li class="lv1"><span class="audit-scale-lv"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>L1</span><strong>手元で作業</strong><small>作業フォルダ内の編集</small><em>記録のみ</em></li>
+            <li class="lv2"><span class="audit-scale-lv"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>L2</span><strong>外に出す</strong><small>プレビュー公開・送信</small><em>計画があれば進む</em></li>
+            <li class="lv3"><span class="audit-scale-lv"><svg class="ic" aria-hidden="true"><use href="#i-warn"/></svg>L3</span><strong>取り返しがつかない</strong><small>本番反映・顧客への送信</small><em>人が必ず承認</em></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="audit-section audit-tone" id="example" aria-labelledby="example-heading">
+    <!-- ユースケース -->
+    <section class="audit-section" id="cases" aria-labelledby="cases-heading">
       <div class="audit-wrap">
-        <p class="audit-eyebrow">Example</p>
-        <h2 id="example-heading">頼んだ範囲を超えた参照に気づく</h2>
-        <p class="audit-section-lead">例：Salesforceの商談データ分析をAIに任せた場合</p>
-        <dl class="audit-example-grid">
-          <div>
-            <dt>承認した計画</dt>
-            <dd><strong>商談データから提案方針をまとめる</strong><span>参照してよいデータ：Salesforce</span></dd>
-          </div>
-          <div>
-            <dt>監査で見つかった行動</dt>
-            <dd><strong>Salesforceに加え、Gmailも参照した</strong><span>計画外の参照として記録し、Slackで報告</span></dd>
-          </div>
-        </dl>
+        <p class="audit-eyebrow">Use cases</p>
+        <h2 id="cases-heading">ユースケース</h2>
+        <p class="audit-section-lead">現場では、こんなふうに機能しています。</p>
+
+        <div class="audit-cases">
+          <article class="audit-case">
+            <header>
+              <span class="audit-case-tag">自社での運用</span>
+              <h3>Webサイトの更新を任せる</h3>
+            </header>
+            <ol class="audit-case-icons" aria-hidden="true">
+              <li><span><svg class="ic"><use href="#i-chat"/></svg></span>依頼</li>
+              <li><span><svg class="ic"><use href="#i-bot"/></svg></span>AI</li>
+              <li class="is-wait"><span><svg class="ic"><use href="#i-pause-c"/></svg></span>監査</li>
+              <li class="is-ok"><span><svg class="ic"><use href="#i-check-c"/></svg></span>結果</li>
+            </ol>
+            <ol class="audit-case-flow">
+              <li><span class="audit-case-who">依頼</span><p>ページ改修と本番反映を依頼</p></li>
+              <li><span class="audit-case-who">AI</span><p>作業計画を作り、担当者が承認</p></li>
+              <li class="is-wait"><span class="audit-case-who">監査</span><p>push・本番反映の直前で<strong>一時停止</strong></p></li>
+            </ol>
+            <p class="audit-case-note">GitHubへのpushと本番反映の直前で一時停止し、Slackで承認を依頼。承認後の実行も含め、操作はすべて記録に残りました。</p>
+            <p class="audit-case-result"><span>結果</span>承認後に1回だけ実行</p>
+          </article>
+
+          <article class="audit-case">
+            <header>
+              <span class="audit-case-tag">営業</span>
+              <h3>商談データの分析を任せる</h3>
+            </header>
+            <ol class="audit-case-icons" aria-hidden="true">
+              <li><span><svg class="ic"><use href="#i-chat"/></svg></span>依頼</li>
+              <li><span><svg class="ic"><use href="#i-bot"/></svg></span>AI</li>
+              <li class="is-stop"><span><svg class="ic"><use href="#i-stop-x"/></svg></span>監査</li>
+              <li class="is-ok"><span><svg class="ic"><use href="#i-check-c"/></svg></span>結果</li>
+            </ol>
+            <ol class="audit-case-flow">
+              <li><span class="audit-case-who">依頼</span><p>商談データから提案方針をまとめる</p></li>
+              <li><span class="audit-case-who">AI</span><p>参照してよいのはSalesforceだけ</p></li>
+              <li class="is-stop"><span class="audit-case-who">監査</span><p><strong>Gmailの参照</strong>を検知</p></li>
+            </ol>
+            <p class="audit-case-note">計画で参照を許可したのはSalesforceの商談データだけ。AIがGmailも参照したことを検知し、計画外の参照として記録したうえで、Slackで報告します。</p>
+            <p class="audit-case-result"><span>結果</span>計画外の参照として記録・報告</p>
+          </article>
+
+          <article class="audit-case">
+            <header>
+              <span class="audit-case-tag">マーケティング</span>
+              <h3>LPの改善案づくりを任せる</h3>
+            </header>
+            <ol class="audit-case-icons" aria-hidden="true">
+              <li><span><svg class="ic"><use href="#i-chat"/></svg></span>依頼</li>
+              <li><span><svg class="ic"><use href="#i-bot"/></svg></span>AI</li>
+              <li class="is-stop"><span><svg class="ic"><use href="#i-stop-x"/></svg></span>監査</li>
+              <li class="is-ok"><span><svg class="ic"><use href="#i-check-c"/></svg></span>結果</li>
+            </ol>
+            <ol class="audit-case-flow">
+              <li><span class="audit-case-who">依頼</span><p>LP改善案をプレビューで確認したい</p></li>
+              <li><span class="audit-case-who">AI</span><p>公開してよいのはプレビューまで</p></li>
+              <li class="is-stop"><span class="audit-case-who">監査</span><p>本番反映の直前で<strong>停止</strong></p></li>
+            </ol>
+            <p class="audit-case-note">計画で許可した公開範囲はプレビューまで。本番サイトへの反映は実行前に止め、本番に出すかどうかは人が判断します。</p>
+            <p class="audit-case-result"><span>結果</span>プレビューだけ自動で公開</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="audit-section" id="steps" aria-labelledby="steps-heading">
+    <!-- 導入手順 -->
+    <section class="audit-section audit-tone" id="steps" aria-labelledby="steps-heading">
       <div class="audit-wrap">
         <p class="audit-eyebrow">Steps</p>
-        <h2 id="steps-heading">業務の自動化から始めて、監査を根づかせる</h2>
-        <p class="audit-section-lead">いきなり監査だけを入れるのではなく、効果が見えやすい自動化と一緒に始めます。</p>
-        <ol class="audit-steps">
-          <li>
-            <span class="audit-steps-num">1</span>
-            <div class="audit-steps-do"><h3>自動化を作る</h3><p>LP制作・運用や営業資料づくりなどを、AIエージェントで自動化</p></div>
-            <p class="audit-steps-state">「AIで楽になった」を実感</p>
-          </li>
-          <li>
-            <span class="audit-steps-num">2</span>
-            <div class="audit-steps-do"><h3>最初から記録を入れる</h3><p>自動化と一緒にフックを配布。この段階では止めずに記録だけ</p></div>
-            <p class="audit-steps-state">負担はほぼゼロ。何をしたかが見える</p>
-          </li>
-          <li>
-            <span class="audit-steps-num">3</span>
-            <div class="audit-steps-do"><h3>記録を見る</h3><p>月次レポートで、AIの作業と危なかった操作を確認</p></div>
-            <p class="audit-steps-state">「もっと任せたい」と思える</p>
-          </li>
-          <li>
-            <span class="audit-steps-num">4</span>
-            <div class="audit-steps-do"><h3>任せる範囲を広げる</h3><p>計画の承認制を入れ、公開や本番反映まで任せる。誤検知の少ないルールから確認・禁止に切り替え</p></div>
-            <p class="audit-steps-state">監査があるから、大きな仕事を任せられる</p>
-          </li>
-          <li>
-            <span class="audit-steps-num">5</span>
-            <div class="audit-steps-do"><h3>運用ごと任せる</h3><p>監視・ルール調整・月次レポートを月額の運用代行で提供</p></div>
-            <p class="audit-steps-state">社内の手間なく、監査が回り続ける</p>
-          </li>
-        </ol>
+        <h2 id="steps-heading">導入手順</h2>
+        <p class="audit-section-lead">業務の自動化から始めて、監査を根づかせます。いきなり監査だけを入れるのではなく、効果が見えやすい自動化と一緒に始めます。</p>
+
+        <div class="audit-road">
+          <div class="audit-road-phases" aria-hidden="true">
+            <span style="--span: 2">記録するだけ</span>
+            <span style="--span: 2">止める・承認する</span>
+            <span style="--span: 1">運用を任せる</span>
+          </div>
+          <ol class="audit-road-steps">
+            <li>
+              <span class="audit-road-num">1</span>
+              <h3>自動化を作る</h3>
+              <p>LP制作・運用や営業資料づくりを、AIエージェントで自動化</p>
+              <p class="audit-road-feel">「AIで楽になった」</p>
+            </li>
+            <li>
+              <span class="audit-road-num">2</span>
+              <h3>最初から記録を入れる</h3>
+              <p>自動化と一緒にフックを配布。止めずに記録だけ</p>
+              <p class="audit-road-feel">何をしたかが見える</p>
+            </li>
+            <li>
+              <span class="audit-road-num">3</span>
+              <h3>記録を見る</h3>
+              <p>月次レポートで、AIの作業と危なかった操作を確認</p>
+              <p class="audit-road-feel">「もっと任せたい」</p>
+            </li>
+            <li>
+              <span class="audit-road-num">4</span>
+              <h3>任せる範囲を広げる</h3>
+              <p>計画の承認制を入れ、公開や本番反映まで任せる</p>
+              <p class="audit-road-feel">大きな仕事も任せられる</p>
+            </li>
+            <li>
+              <span class="audit-road-num">5</span>
+              <h3>運用ごと任せる</h3>
+              <p>監視・ルール調整・月次レポートを月額で代行</p>
+              <p class="audit-road-feel">社内の手間なく回り続ける</p>
+            </li>
+          </ol>
+          <p class="audit-road-meter" aria-hidden="true"><span>任せられる範囲</span></p>
+        </div>
       </div>
     </section>
 
-    <section class="audit-section audit-tone" id="deployment" aria-labelledby="deployment-heading">
-      <div class="audit-wrap audit-detail-grid">
+    <!-- よくある質問 -->
+    <section class="audit-section" id="faq" aria-labelledby="faq-heading">
+      <div class="audit-wrap audit-faq-grid">
         <div>
-          <h2 id="deployment-heading">導入について</h2>
+          <p class="audit-eyebrow">FAQ</p>
+          <h2 id="faq-heading">よくある質問</h2>
           <p class="audit-section-lead">対象業務と利用環境に合わせて、どこから始めるかを一緒に整理します。</p>
         </div>
-        <div class="audit-detail-list">
-          <article>
-            <h3>対応環境</h3>
+        <div class="audit-faq">
+          <details>
+            <summary>どのAIツールに対応していますか？</summary>
             <p>操作前の制御はClaude Codeが対象です。Claudeアプリで取れる利用記録の範囲は、プランと組織設定に応じて確認します。</p>
-          </article>
-          <article>
-            <h3>開発環境での検証</h3>
-            <p>自社のLP制作エージェントで、記録の集約、計画の承認、Slack通知を確認しています。提供範囲は導入時にご案内します。</p>
-          </article>
+          </details>
+          <details>
+            <summary>AIの作業が遅くなりませんか？</summary>
+            <p>記録はAIの作業を止めずにクラウドへ送ります。止まるのは、計画外の操作と、人の承認が必要な影響の大きい操作だけです。</p>
+          </details>
+          <details>
+            <summary>誤検知で止まりすぎませんか？</summary>
+            <p>最初は止めずに記録だけを行います。誤検知を集計し、誤検知の少ないルールから順に、確認・禁止へ切り替えます。</p>
+          </details>
+          <details>
+            <summary>社員が自分で監査を外せませんか？</summary>
+            <p>会社の管理設定として配布するため、個人では外せません。</p>
+          </details>
+          <details>
+            <summary>記録に秘密情報が残りませんか？</summary>
+            <p>トークンやAPIキーなどの秘密情報は、伏せ字にしてから記録します。</p>
+          </details>
+          <details>
+            <summary>実際に使われていますか？</summary>
+            <p>自社のLP制作エージェントとWebサイトの運用で、記録の集約、計画の承認、Slack通知を確認しています。提供範囲は導入時にご案内します。</p>
+          </details>
+          <details>
+            <summary>どこから始めればよいですか？</summary>
+            <p>効果が見えやすい業務の自動化と一緒に、記録から始めるのがおすすめです。お使いのAIエージェントと任せたい業務をお聞かせください。</p>
+          </details>
         </div>
       </div>
     </section>
