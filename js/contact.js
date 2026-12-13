@@ -1,7 +1,8 @@
 (function () {
   'use strict';
 
-  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyVTe8Ti2k6f10aVZ6G_xdKkFmqaHdRJjfKvE_Ubsoag6Qc6lgqa5UOwA7tEtbZCe_uCQ/exec';
+  var ENDPOINT = 'https://splitforms.com/api/submit';
+  var ACCESS_KEY = '7843b40afd044f69b1e8bcf8cfb564af';
   var form = document.getElementById('contactForm');
   var submit = document.getElementById('formSubmit');
   var status = document.getElementById('formStatus');
@@ -17,15 +18,25 @@
     status.textContent = '送信しています。しばらくお待ちください。';
 
     var data = new URLSearchParams(new FormData(form));
+    data.set('access_key', ACCESS_KEY);
+    if (data.get('website')) data.set('botcheck', data.get('website'));
+    data.delete('website');
+
     fetch(ENDPOINT, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-      body: data.toString(),
-    }).then(function () {
+      headers: { Accept: 'application/json' },
+      body: data,
+    }).then(async function (response) {
+      var result = await response.json();
+      if (!response.ok || result.success !== true) {
+        var code = /^[a-z_]{1,40}$/.test(result.code || '') ? ' ' + result.code : '';
+        throw new Error('SplitForms HTTP ' + response.status + code);
+      }
       sessionStorage.setItem('apocal-contact-complete', String(Date.now()));
       window.location.assign('/contact/thanks.html');
-    }).catch(function () {
+    }).catch(function (error) {
+      console.warn('Contact form submit failed:', error.name,
+        /^SplitForms HTTP /.test(error.message) ? error.message : '');
       submit.disabled = false;
       status.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
     });
